@@ -1,10 +1,11 @@
 ---
 title: "Subtle Workplace Bullying In Nigeria: 10 Signs You Might Be Missing"
 meta_title: "Subtle Workplace Bullying Nigeria: 10 Signs To Watch"
-date: 2026-11-03T09:30:00.000+01:00
+date: 2026-11-23T14:02:00.000+01:00
 slug: subtle-workplace-bullying-signs-nigeria
 meta_description: No shouting, no insults, but work feels awful? Learn 10 subtle
   signs of workplace bullying in Nigeria and what you can do about it.
+image: https://images.unsplash.com/photo-1758874572670-63042c5448c6?q=80&w=1332&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D
 pillar: "Pillar 2: Problems People Search"
 topics:
   - Workplace Mental Health
@@ -13,8 +14,11 @@ keywords: subtle workplace bullying nigeria, signs of workplace bullying, covert
   bullying at work, am i being bullied at work, passive aggressive coworker,
   workplace gaslighting nigeria
 author: Judith Ogunloye
-draft: true
+draft: false
 ---
+![https://images.unsplash.com/photo-1758874572670-63042c5448c6?q=80&w=1332&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D](https://images.unsplash.com/photo-1758874572670-63042c5448c6?q=80&w=1332&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D "stressed Afro-American man employee")
+
+\
 6 min read
 
 Nobody shouts at you. Nobody insults you in front of the whole office.
@@ -31,9 +35,9 @@ Subtle bullying is deniable. Each incident is small. Each one comes with an excu
 
 Spread over months, it adds up to a pattern. In Nigeria, a few things help it hide:
 
-- Respect for seniority means we explain away what “the oga” does.
-- “At least you have a job” makes us stay quiet.
-- “Banter” is common, so cruelty gets passed off as humour.
+* Respect for seniority means we explain away what “the oga” does.
+* “At least you have a job” makes us stay quiet.
+* “Banter” is common, so cruelty gets passed off as humour.
 
 ## 10 Signs You Might Be Missing
 
@@ -61,10 +65,10 @@ Spread over months, it adds up to a pattern. In Nigeria, a few things help it hi
 
 Everyone has bad days at work. One rude comment isn’t bullying. Ask yourself:
 
-- **Is it a pattern?** Repeated over weeks or months.
-- **Is it aimed at you?** Are others treated differently?
-- **Is there always an excuse?** Every incident can be explained away.
-- **What does it do to you?** Do you feel smaller, anxious, or dread going in?
+* **Is it a pattern?** Repeated over weeks or months.
+* **Is it aimed at you?** Are others treated differently?
+* **Is there always an excuse?** Every incident can be explained away.
+* **What does it do to you?** Do you feel smaller, anxious, or dread going in?
 
 If you answered yes to most of these, trust what you’re noticing.
 
@@ -92,11 +96,11 @@ Subtle bullying wears you down slowly. You may start doubting your memory and yo
 
 Consider a session if:
 
-- You dread work from Sunday afternoon
-- You doubt yourself more than you used to
-- You can’t sleep or you cry before work
-- You’re turning to alcohol or pills to cope
-- You can’t decide whether to stay or leave
+* You dread work from Sunday afternoon
+* You doubt yourself more than you used to
+* You can’t sleep or you cry before work
+* You’re turning to alcohol or pills to cope
+* You can’t decide whether to stay or leave
 
 Therapy won’t replace a workplace grievance process, but it can help you test whether your read is accurate, practise what to say, and decide what to do next.
 
