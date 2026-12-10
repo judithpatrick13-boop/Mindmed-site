@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verify a certificate | MindMed Learning &amp; Development</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--dark:#2E6F4E;--light:#4CAF7D;--ink:#1f2a24;--muted:#5c6862;--bg:#f4faf6;--line:#d5e4db}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+main{max-width:560px;margin:0 auto;padding:40px 20px 64px}
+.brand{font-weight:700;color:var(--dark);font-size:1.05rem}
+.brand span{color:var(--light)}
+h1{font-size:1.9rem;line-height:1.2;margin:28px 0 8px;color:var(--dark)}
+p{margin:0 0 16px}
+.sub{color:var(--muted)}
+form{display:flex;flex-direction:column;gap:10px;margin:24px 0}
+label{font-weight:600}
+input{font:inherit;padding:14px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%}
+input:focus,button:focus-visible{outline:3px solid var(--light);outline-offset:2px}
+button{font:inherit;font-weight:600;padding:14px;border:0;border-radius:10px;background:var(--dark);color:#fff;cursor:pointer}
+button:hover{background:#25593f}
+#result:empty{display:none}
+.panel{border-radius:14px;padding:22px;border-left:8px solid;background:#fff}
+.panel h2{margin:0 0 8px;font-size:1.35rem}
+.panel dl{margin:16px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 16px}
+.panel dt{color:var(--muted)}
+.panel dd{margin:0;font-weight:600}
+.valid{border-color:var(--dark);background:#eaf5ee}.valid h2{color:var(--dark)}
+.withdrawn{border-color:#b7791f;background:#fff4db}.withdrawn h2{color:#8a5a00}
+.none{border-color:#5c6a75;background:#eef1f3}.none h2{color:#3d4852}
+footer{margin-top:40px;font-size:.9rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">Mind<span>Med</span> Learning &amp; Development</div>
+  <h1>Verify a certificate</h1>
+  <p class="sub">Enter the certificate ID printed on the certificate, or scan its QR code.</p>
+  <form id="f">
+    <label for="id">Certificate ID</label>
+    <input id="id" name="id" autocomplete="off" autocapitalize="characters" placeholder="e.g. MM-LD-27-XXXXXX">
+    <button type="submit">Check certificate</button>
+  </form>
+  <div id="result" aria-live="polite"></div>
+  <footer>MindMed Learning &amp; Development is a learning programme of MindMed Services. Certificates confirm participation or completion and are not professional qualifications.</footer>
+</main>
+<script>
+var CONTACT = "support@mindmed.com.ng";
+var $ = function (s) { return document.querySelector(s); };
+
+function norm(s) { return s.trim().toUpperCase().replace(/\s+/g, ""); }
+
+async function sha256(s) {
+  var buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+  return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+}
+
+function show(kind, title, text, details) {
+  var box = $("#result");
+  box.textContent = "";
+  var p = document.createElement("div");
+  p.className = "panel " + kind;
+  var h = document.createElement("h2"); h.textContent = title; p.appendChild(h);
+  var t = document.createElement("p"); t.textContent = text; p.appendChild(t);
+  if (details) {
+    var dl = document.createElement("dl");
+    details.forEach(function (d) {
+      var dt = document.createElement("dt"); dt.textContent = d[0];
+      var dd = document.createElement("dd"); dd.textContent = d[1];
+      dl.appendChild(dt); dl.appendChild(dd);
+    });
+    p.appendChild(dl);
+  }
+  box.appendChild(p);
+}
+
+function fmtDate(d) {
+  var x = new Date(d + "T12:00:00");
+  return isNaN(x) ? d : x.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+}
+
+async function check(raw) {
+  var id = norm(raw);
+  if (!id) { $("#result").textContent = ""; return; }
+  try {
+    var r = await fetch("/certificates.json", { cache: "no-store" });
+    if (!r.ok) throw new Error("load");
+    var data = await r.json();
+    var rec = data.records[await sha256(id)];
+    if (rec && rec.s === "valid") {
+      show("valid", "Valid certificate",
+        "Issued by MindMed Learning & Development and currently valid.",
+        [["Name", rec.n], ["Programme", rec.p], ["Date", fmtDate(rec.d)]]);
+    } else if (rec && rec.s === "withdrawn") {
+      show("withdrawn", "Certificate withdrawn",
+        "This certificate was issued by MindMed but has since been withdrawn. It is no longer valid. For questions, contact " + CONTACT + ".");
+    } else {
+      show("none", "No matching record",
+        "We could not find a certificate with this ID. Check the ID on the certificate and try again. If the problem continues, contact " + CONTACT + ".");
+    }
+  } catch (e) {
+    show("none", "Could not check right now", "Check your connection and try again in a moment.");
+  }
+}
+
+$("#f").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var v = $("#id").value;
+  var id = norm(v);
+  history.replaceState(null, "", id ? "?id=" + encodeURIComponent(id) : location.pathname);
+  check(v);
+});
+
+var q = new URLSearchParams(location.search).get("id");
+if (q) { $("#id").value = q; check(q); }
+</script>
+</body>
+</html>
